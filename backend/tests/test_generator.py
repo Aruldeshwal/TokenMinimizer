@@ -267,9 +267,7 @@ def test_planted_inefficiencies_present_in_raw_rows(tmp_path: Path) -> None:
     r5_tel = tel_df.loc[tel_df["resource_id"] == "i-0c3d4e5f60718293a"].copy()
     local_hours = r5_tel["timestamp_utc"].dt.tz_convert(NY_TZ)
     off_mask = ~(
-        (local_hours.dt.day_of_week < 5)
-        & (local_hours.dt.hour >= 8)
-        & (local_hours.dt.hour < 20)
+        (local_hours.dt.day_of_week < 5) & (local_hours.dt.hour >= 8) & (local_hours.dt.hour < 20)
     )
     off_req = r5_tel.loc[off_mask & (r5_tel["metric"] == "request_count"), "value"].sum()
     assert off_req == 0.0

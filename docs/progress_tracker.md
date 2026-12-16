@@ -42,16 +42,16 @@ Last updated: 2026-12-16.
 
 **Exit criteria:** `pytest tests/test_ingest.py tests/test_attribution.py` green; INV-1 holds; ingestion under 10 s.
 
-- [ ] DuckDB connection manager and mart build order
-- [ ] `stg_cur`, `stg_telemetry`, `stg_ai_requests`
-- [ ] `mart_resource_daily`, `mart_resource_profile`
-- [ ] `mart_app_ai_daily`, `mart_cur_bedrock_daily`
-- [ ] Gateway cost model with cache-read and cache-write pricing
-- [ ] `mart_reconciliation_daily` with proportional drift allocation
-- [ ] `mart_attribution_daily` and shadow spend isolation
-- [ ] `mart_waste_daily`
-- [ ] Quarantine counters and `data_quality` block
-- [ ] Idempotent rebuild
+- [x] DuckDB connection manager and mart build order
+- [x] `stg_cur`, `stg_telemetry`, `stg_ai_requests`
+- [x] `mart_resource_daily`, `mart_resource_profile`
+- [x] `mart_app_ai_daily`, `mart_cur_bedrock_daily`
+- [x] Gateway cost model with cache-read and cache-write pricing
+- [x] `mart_reconciliation_daily` with proportional drift allocation
+- [x] `mart_attribution_daily` and shadow spend isolation
+- [x] `mart_waste_daily`
+- [x] Quarantine counters and `data_quality` block
+- [x] Idempotent rebuild
 
 ## Milestone 3 — Detectors and Scoring
 
