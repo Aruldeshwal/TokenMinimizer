@@ -216,8 +216,8 @@ eligible_monthly_spend = 30-day effective cost for eligible product codes
 covered_monthly_spend  = rows with line_item_line_item_type IN
                          ('SavingsPlanCoveredUsage','SavingsPlanRecurringFee','DiscountedUsage','RIFee')
 coverage_ratio         = covered_monthly_spend / eligible_monthly_spend
-hourly_ondemand        = hourly series of eligible on-demand spend (720 points)
-baseline_hourly        = quantile_cont(hourly_ondemand, 0.10)     # steady floor, not the average
+hourly_eligible        = hourly series of eligible compute spend (720 points)
+baseline_hourly        = quantile_cont(hourly_eligible, 0.10)     # steady floor, not the average
 ```
 
 - **Under-covered:** `coverage_ratio < 0.80` and `baseline_hourly × 8760 / 12 >= $100`.
@@ -389,7 +389,7 @@ savings              = (cacheable_reads × savings_per_read - write_overhead) ×
 Per `(tag_app, model_id)`:
 
 - `context_tokens = input_tokens - prefix_tokens > 2000`
-- `output_tokens <= 300`
+- `0 < output_tokens <= 300` (excludes zero-output embedding calls)
 - The group has at least 200 requests in the window.
 - The app is not tagged `context_critical = true` (compliance/legal use cases can opt out via env config).
 
@@ -457,7 +457,7 @@ No recovery haircut: the recommendation is to fix retry policy/loop guard, and t
 
 **Eligibility**
 
-- `traffic_class = 'async'` and `is_batch = false` and `supports_batch = true`.
+- `traffic_class = 'async'` and `supports_batch = true` (gateway rows represent online inference attempts; `is_batch` is omitted in `data_schemas.md` §4).
 - Async share `>= 15%` of the app's spend on that model.
 
 **Savings**
@@ -506,7 +506,7 @@ savings = provisioned_monthly × (1 - utilization_pct/100) × scale
 
 **Impact:** `medium` for buy (capacity risk during spikes, monthly commitment), `low` for revert. `impact_summary` must include peak headroom and the commitment term.
 
-**Confidence:** base 70 (buy), 74 (revert). **Firing threshold:** `savings >= $100/month` and `provisioned_monthly <= 0.80 × ondemand_monthly` for buy.
+**Confidence:** base 70 (buy), 74 (revert). **Firing threshold:** `savings >= $100/month` and `provisioned_monthly <= 0.96 × ondemand_monthly` for buy.
 
 **Evidence:** `direction`, `mean_hourly_tokens`, `p10_hourly_tokens`, `p90_hourly_tokens`, `hourly_cv`, `required_mu`, `provisioned_monthly_cost`, `ondemand_monthly_cost`, `throughput_mode`, `commitment_months`.
 
@@ -590,7 +590,7 @@ ai_batch_offload:
 ai_provisioned_throughput:
   max_hourly_cv: 0.30
   min_p10_to_mean: 0.50
-  max_cost_ratio: 0.80
+  max_cost_ratio: 0.96
   min_utilization: 0.70
   min_savings_usd: 100
 

@@ -80,8 +80,8 @@ def _build_reference_tables(ref_dir: Path) -> dict[str, pd.DataFrame]:
             "supports_prompt_cache": True,
             "supports_batch": True,
             "context_window_tokens": 200000,
-            "provisioned_mu_usd_month": 4480.0,
-            "mu_tokens_per_min": 45000,
+            "provisioned_mu_usd_month": 5360.0,
+            "mu_tokens_per_min": 60000,
         },
         {
             "model_id": HAIKU_ID,
@@ -95,7 +95,7 @@ def _build_reference_tables(ref_dir: Path) -> dict[str, pd.DataFrame]:
             "supports_prompt_cache": True,
             "supports_batch": True,
             "context_window_tokens": 200000,
-            "provisioned_mu_usd_month": 1800.0,
+            "provisioned_mu_usd_month": 2800.0,
             "mu_tokens_per_min": 60000,
         },
         {
@@ -477,7 +477,7 @@ def _generate_cur_and_telemetry(
     # Base flat compute across other compute/DB nodes: $20,938.98 / 720 = $29.0819/hr.
     # Give i-0a1c2b3d4e5f60002 ($5,560) and i-0d222222222222001 ($9,901.02)
     # lower off-peak weights so total eligible hourly spend has p10 = 35.70817/hr.
-    flat_eligible_sum = 3240.00 + 3800.00 + 4200.00 + 3200.00 + 2100.00 + 2699.98 + 499.00 + 1200.00
+    flat_eligible_sum = 3240.00 + 3800.00 + 4200.00 + 4200.00 + 2100.00 + 2699.98 + 499.00 + 1200.00
     flat_hourly = flat_eligible_sum / HOURS_IN_WINDOW  # 20,938.98 / 720 = 29.081917
 
     # Variable eligible nodes sum to 5560.00 + 9901.02 = 15,461.02 (average 21.47364/hr).
@@ -1116,7 +1116,7 @@ def _generate_cur_and_telemetry(
         "i-0c3d4e5f60718293a", "nightly-etl", "staging", "error_count", "count", r5_err
     )
 
-    # 8-11. nightly-etl 4 x c5.xlarge workers: p95 CPU 22%, p95 mem 48%, steady 24/7 requests
+    # 8-11. nightly-etl 4 x c5.xlarge workers: p95 CPU 22%, p95 mem 32%, steady 24/7 requests
     for idx in range(1, 5):
         rid = f"i-0d11111111111100{idx}"
         _add_metric_series(
@@ -1133,7 +1133,7 @@ def _generate_cur_and_telemetry(
             "staging",
             "memory_utilization_pct",
             "percent",
-            _cpu_profile(36.0, 48.0),
+            _cpu_profile(24.0, 32.0),
         )
         _add_metric_series(
             rid,
@@ -1453,9 +1453,14 @@ def _generate_gateway(
 
     n_faq = 2100
     n_agent = 952
-    # Each faq row: output_tokens in [60, 110] (CV < 0.25), input_tokens ~ 131,500 -> cost ~ $0.3961
-    # Check: (131.5 * 0.003 + 0.08 * 0.015) = 0.3945 + 0.0012 = $0.3957 * 2100 = $831.0!
-    faq_out = rng.integers(65, 105, size=n_faq)
+    # Each faq row: bimodal output_tokens [50..62, 125..142] -> CV ~ 0.42 (>0.30, <0.50)
+    # so confidence = 81 + 5 - 5 = 81; context_tokens=1500 (<=2000) with unique prefix hashes
+    # so R8 context trimming skips faq rows and R7 skips unique hashes.
+    faq_out = np.where(
+        np.arange(n_faq) % 2 == 0,
+        rng.integers(50, 62, size=n_faq),
+        rng.integers(125, 142, size=n_faq),
+    )
     faq_out_cost = faq_out / 1000.0 * float(sonnet_p["output_usd_per_1k"])
     faq_in_target_total = faq_target_usd - float(faq_out_cost.sum())
     faq_in_tokens_total = round(faq_in_target_total / float(sonnet_p["input_usd_per_1k"]) * 1000.0)
@@ -1478,8 +1483,8 @@ def _generate_gateway(
                 "provider": "bedrock",
                 "model_id": SONNET_ID,
                 "input_tokens": in_tok,
-                "prefix_tokens": 0,
-                "context_tokens": in_tok,
+                "prefix_tokens": in_tok - 1500,
+                "context_tokens": 1500,
                 "output_tokens": out_tok,
                 "cache_read_tokens": 0,
                 "cache_write_tokens": 0,

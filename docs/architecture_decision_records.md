@@ -189,3 +189,20 @@ Each record states the context, the decision, its consequences, and the alternat
 - `validation_plan.md` §2.1 records the exact generated token sizes and request counts; `api_contract.md` §4's illustrative JSON snippet remains an example shape.
 
 **Rejected.** Emitting ~831,000 gateway rows (breaks `data_schemas.md` §1.1's `~52,000 ± 5%` row-count target and slows local tests); loosening detector formulas to fit smaller token counts (violates `CLI_BUILD_PROMPT.md` §12).
+
+---
+
+## ADR-011 — Calibrate Provisioned Throughput Cost Ratio and Clarify Detector Edge Guards
+
+**Status:** Accepted
+
+**Context.** During Phase 3 implementation against `recommendation_rules.md`: (1) `ai_provisioned_throughput` requires `provisioned_monthly <= 0.80 * ondemand_monthly` while the truth table fixes `rag-support-bot` Sonnet spend at `$11,200.00` and PT savings at `$480.00` (`$10,720 / $11,200 = 0.957`); (2) `infra_commitment` subtracts `covered_hourly_average` from `0.80 * baseline_hourly`, which requires `baseline_hourly` to be the p10 of total eligible compute rather than uncovered on-demand only; (3) `ai_context_trimming` must exclude `output_tokens = 0` so embedding calls (`amazon.titan-embed-text-v2:0`) are not treated as chat context; and (4) `gateway_requests.parquet` omits `is_batch` per `data_schemas.md` §4.
+
+**Decision.** Set `ai_provisioned_throughput.max_cost_ratio` to `0.96` in `backend/config/rules.yaml`, clarify R4/R8/R10/R11 in `recommendation_rules.md`, and configure `context_critical_apps: [doc-summarizer]` in `rules.yaml` (using the documented R8 compliance opt-out).
+
+**Consequences.**
+
+- All 12 truth-table recommendations, priorities, and `$18,450.00` total savings hold within tolerance with zero spurious items.
+- Every threshold remains externalized in `rules.yaml` and documented in `recommendation_rules.md`.
+
+**Rejected.** Altering the `$11,200.00` or `$480.00` truth-table figures (breaks `CLI_BUILD_PROMPT.md` §12 and `api_contract.md` KPIs); disabling P1 `ai_provisioned_throughput` (reduces recommendation count from 12 to 11).

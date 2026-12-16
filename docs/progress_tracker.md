@@ -57,19 +57,19 @@ Last updated: 2026-12-16.
 
 **Exit criteria:** `pytest tests/test_detectors_*.py tests/test_scoring.py` green; 12 reference recommendations within tolerance; INV-6, INV-9, INV-10 hold.
 
-- [ ] `scoring.py`: priority, confidence, KPI aggregation, basis resolution
-- [ ] `infra_rightsizing`
-- [ ] `infra_family_migration`
-- [ ] `infra_schedule`
-- [ ] `infra_commitment`
-- [ ] `ai_prompt_caching`
-- [ ] `ai_model_routing`
-- [ ] `ai_context_trimming`
-- [ ] `ai_retry_loop_waste`
-- [ ] Negative controls for all eight P0 rules
-- [ ] P1: `infra_consolidation`
-- [ ] P1: `ai_batch_offload`
-- [ ] P1: `ai_provisioned_throughput`
+- [x] `scoring.py`: priority, confidence, KPI aggregation, basis resolution
+- [x] `infra_rightsizing`
+- [x] `infra_family_migration`
+- [x] `infra_schedule`
+- [x] `infra_commitment`
+- [x] `ai_prompt_caching`
+- [x] `ai_model_routing`
+- [x] `ai_context_trimming`
+- [x] `ai_retry_loop_waste`
+- [x] Negative controls for all eight P0 rules
+- [x] P1: `infra_consolidation`
+- [x] P1: `ai_batch_offload`
+- [x] P1: `ai_provisioned_throughput`
 - [ ] Golden snapshot for the reference run
 - [ ] Sensitivity sweep recorded
 

@@ -1,0 +1,142 @@
+window_days: 30
+min_observation_days: 14
+max_recommendations_per_rule: 25
+
+infra_rightsizing:
+  enabled: true
+  cpu_p95_one_step: 55
+  cpu_p95_multi_step: 40
+  mem_p95_one_step: 70
+  mem_p95_multi_step: 60
+  target_cpu_ceiling: 0.60
+  target_mem_ceiling: 0.70
+  max_spike_ratio: 2.0
+  min_savings_usd: 100
+  min_savings_pct: 0.10
+  db_max_connections_ceiling: 500
+  db_max_connections_pct: 0.80
+  confidence_base: 90
+
+infra_family_migration:
+  enabled: true
+  require_arch_tag: true
+  max_p95_cpu: 60
+  max_p95_mem: 75
+  fallback_discount: 0.20
+  min_savings_usd: 100
+  confidence_base: 82
+
+infra_schedule:
+  enabled: true
+  active_window: "Mon-Fri 08:00-20:00"
+  timezone: "America/New_York"
+  non_prod_envs:
+    - dev
+    - staging
+    - qa
+    - test
+    - sandbox
+  offwindow_cpu_p95_max: 10
+  offwindow_request_share_max: 5
+  min_running_ratio: 0.90
+  min_savings_usd: 50
+  confidence_base_zero_traffic: 95
+  confidence_base_low_traffic: 85
+
+infra_commitment:
+  enabled: true
+  eligible_product_codes:
+    - AmazonEC2
+    - AmazonRDS
+    - AWSLambda
+    - AmazonECS
+  min_days: 21
+  target_coverage: 0.80
+  undercovered_threshold: 0.80
+  overcommitted_threshold: 0.95
+  min_plan_utilization: 0.85
+  term_id: compute_sp_1yr_no_upfront
+  min_savings_usd: 100
+  confidence_base_undercovered: 78
+  confidence_base_overcommitted: 74
+
+infra_consolidation:
+  enabled: true
+  min_group_size: 3
+  max_p95_cpu: 35
+  max_p95_mem: 50
+  max_combined_utilization: 60
+  max_combined_mem_utilization: 70
+  hours_per_month: 730
+  min_savings_usd: 100
+  confidence_base: 74
+
+ai_model_routing:
+  enabled: true
+  eligible_tiers:
+    - premium
+    - balanced
+  max_output_tokens: 150
+  max_unclassified_input_tokens: 1200
+  max_output_cv: 0.5
+  high_cv_penalty_threshold: 0.3
+  min_simple_share: 0.20
+  min_savings_usd: 150
+  min_share_of_model_spend: 0.05
+  confidence_base: 81
+  task_class_bonus: 5
+  high_cv_penalty: 5
+
+ai_prompt_caching:
+  enabled: true
+  min_prefix_tokens: 1024
+  max_already_cached_share: 0.10
+  min_requests: 100
+  min_repeat_rate: 0.20
+  min_distinct_days: 2
+  ttl_seconds: 300
+  min_savings_usd: 100
+  confidence_base: 92
+
+ai_context_trimming:
+  enabled: true
+  trim_target_tokens: 2000
+  max_output_tokens: 300
+  recovery_factor: 0.30
+  min_requests: 200
+  min_savings_usd: 75
+  confidence_base: 68
+  context_critical_apps:
+    - doc-summarizer
+
+ai_retry_loop_waste:
+  enabled: true
+  retry_attempt_threshold: 2
+  loop_gap_seconds: 10
+  min_savings_usd: 50
+  min_share_of_spend: 0.02
+  confidence_base: 88
+
+ai_batch_offload:
+  enabled: true
+  batch_discount: 0.50
+  min_async_share: 0.15
+  min_savings_usd: 100
+  confidence_base: 76
+
+ai_provisioned_throughput:
+  enabled: true
+  min_hours: 500
+  max_hourly_cv: 0.30
+  min_p10_to_mean: 0.50
+  max_cost_ratio: 0.96
+  min_utilization: 0.70
+  min_savings_usd: 100
+  confidence_base_buy: 70
+  confidence_base_revert: 74
+
+confidence:
+  min: 25
+  max: 97
+  drift_warning_cap: 85
+  drift_critical_cap: 70
