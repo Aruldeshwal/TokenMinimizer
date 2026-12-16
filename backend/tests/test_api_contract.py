@@ -190,3 +190,15 @@ def test_summary_recommendations_reconciliation_and_reference_contracts(
 
     for payload in (summary, all_recs, detail.json(), recon, models.json(), rules.json()):
         _assert_no_forbidden_keys(payload)
+
+
+def test_empty_database_summary_returns_zeroed_empty_state(api_client: TestClient) -> None:
+    """Before any ingestion run, GET /summary returns zeroed totals and last_run_at=None."""
+    resp = api_client.get("/api/v1/summary")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["last_run_at"] is None
+    assert body["total_monthly_spend"] == 0.0
+    assert body["potential_monthly_savings"] == 0.0
+    assert body["spend_by_service"] == []
+    assert body["savings_by_rule"] == []

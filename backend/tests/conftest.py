@@ -15,6 +15,17 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+
+def pytest_addoption(parser) -> None:
+    """Register --update-golden option for golden snapshot regeneration."""
+    parser.addoption(
+        "--update-golden",
+        action="store_true",
+        default=False,
+        help="Regenerate golden reference_run.json and sensitivity.json snapshots.",
+    )
+
+
 from backend.scripts.generate_mock_data import _build_reference_tables  # noqa: E402
 
 CUR_SCHEMA = pa.schema(

@@ -2,7 +2,7 @@
 
 A prototype recommendation system that connects AWS cost (CUR 2.0), infrastructure telemetry (OTEL/Datadog), and AI gateway logs into one ranked, explainable, accept-or-reject list of cost optimizations.
 
-> **Status:** documentation and specifications complete; prototype build pending against `docs/CLI_BUILD_PROMPT.md`.
+> **Status:** prototype implemented and verified against [`docs/CLI_BUILD_PROMPT.md`](docs/CLI_BUILD_PROMPT.md) (Phases 0–6 complete).
 
 ## The Problem
 
@@ -142,7 +142,7 @@ Detailed target layout and module boundaries: [`docs/repo_layout.md`](docs/repo_
 
 ## Limitations (stated, not hidden)
 
-- Demo data is synthetic and deterministic; thresholds would need a tuning period on real data.
+- Demo data is synthetic and deterministic; thresholds would need a tuning period on real data. In ±20% threshold sensitivity sweeps (`backend/tests/golden/sensitivity.json`), the three most sensitive parameters are `infra_commitment.target_coverage` (±6.72% total savings), `infra_family_migration.max_p95_cpu` (-4.12% at 0.8×), and `ai_model_routing.max_output_tokens` (-3.65% at 0.8×).
 - Confidence is a calibrated heuristic, not a statistical guarantee, until backtested against realized savings.
 - Caching detection covers exact repeated prefixes only; semantic caching is deferred.
 - Advisory only: accepting a recommendation records approval; it does not change infrastructure.

@@ -46,7 +46,7 @@ Run these 15 minutes before recording.
 
 > "This is a deterministic thirty-day dataset with four services and one untagged caller, and the inefficiencies are planted in the raw rows — an oversized instance, an always-on staging box, an uncached prefix, a retry storm, async traffic on on-demand pricing."
 
-**On screen:** spinner, then the toast `12 recommendations · $18,450 identified`. KPIs refresh.
+**On screen:** spinner, then the toast `12 recommendations · $18,449.59 identified`. KPIs refresh.
 
 **Say:**
 
@@ -54,13 +54,13 @@ Run these 15 minutes before recording.
 
 ### 1:45 – 2:45 — The flagship AI recommendation
 
-**Screen:** click the first row (`Enable prompt caching for a repeated 2,410-token system prefix`). Drawer opens.
+**Screen:** click the first row (`Enable prompt caching for 96,199-token prefix on rag-support-bot`). Drawer opens.
 
 **Say:**
 
-> "The top item is prompt caching. Almost ninety percent of this bot's twenty-seven thousand daily requests share the same twenty-four-hundred-token policy prefix, and the gateway shows zero cache reads. Bedrock bills cached reads at ten percent of input price."
+> "The top item is prompt caching. Eighty-nine point one percent of this bot's nine hundred thirty-three daily requests share the same ninety-six-thousand-token policy and corpus prefix, and the gateway shows zero cache reads. Bedrock bills cached reads at ten percent of input price."
 
-**On screen:** point to `Saves $4,820.50`, `Impact: Low`, `Confidence: 92%`, then the before/after table (`$11,200 → $6,379.50`), then the rationale and the evidence list.
+**On screen:** point to `Saves $4,820.49/mo`, `Low risk`, `92%`, then the before/after table (`$11,200.00 → $6,379.51`), then the rationale and the evidence list.
 
 **Say:**
 
@@ -68,13 +68,13 @@ Run these 15 minutes before recording.
 
 ### 2:45 – 3:25 — An infrastructure trade-off
 
-**Screen:** close the drawer, filter `Infrastructure`, open `Rightsize checkout-api from m5.24xlarge to m5.12xlarge`.
+**Screen:** close the drawer, filter `Infrastructure`, open `Rightsize m5.24xlarge to m5.12xlarge on checkout-api`.
 
 **Say:**
 
 > "On the infrastructure side, this node runs at fourteen percent p95 CPU and thirty percent memory over thirty days. The engine picks the smallest smaller size that still keeps projected p95 within its sixty-percent CPU and seventy-percent memory ceilings — here that is m5.12xlarge, where projected CPU rises to twenty-eight percent and memory to sixty percent. Impact is medium because it is production and a two-step downsize, and confidence is eighty-four, not ninety, because utilization has some spread: p95 over p50 is one point four."
 
-**On screen:** show the target instance (`m5.12xlarge`), p95 values, projected p95 CPU (`28%`), and the `incremental_to` note on the Graviton recommendation for the sibling instance.
+**On screen:** show the target instance (`m5.12xlarge`), p95 values, projected p95 CPU (`28%`), and note the sibling worker Graviton migration (`m6g.24xlarge`, `standalone` here because its 58% CPU isn't rightsized; `incremental_to` applies whenever both fire on one instance).
 
 **Say:**
 
@@ -88,7 +88,7 @@ Run these 15 minutes before recording.
 
 > "Accepting is a governance action."
 
-**On screen:** toast `Accepted · $4,820.50/mo added to accepted savings`; the accepted KPI moves from `$4,200.00` to `$9,020.50`; the status pill changes.
+**On screen:** toast `Accepted · $4,820.49/mo added to accepted savings`; the accepted KPI moves from `$4,200.00` to `$9,020.49`; the status pill changes.
 
 **Screen:** scroll the drawer to audit history.
 
@@ -126,12 +126,12 @@ Run these 15 minutes before recording.
 |---|---|
 | Total spend | $64,200 |
 | Infra / AI split | $41,000 / $23,200 |
-| Identified savings | $18,450 (28.7%) |
-| Accepted before / after | $4,200 → $9,020.50 |
-| Top saving | $4,820.50 |
+| Identified savings | $18,449.59 (28.7%) |
+| Accepted before / after | $4,200.00 → $9,020.49 |
+| Top saving | $4,820.49 |
 | Top confidence | 92% |
-| Rightsizing saving | $1,620 |
-| AI waste | 31.4% ($7,284.80) |
+| Rightsizing saving | $1,620.00 |
+| AI waste | 31.4% ($7,284.79) |
 | Drift | 4.96% |
 | Shadow spend | $1,220 |
 | Recommendations | 12 (9 pending, 2 accepted, 1 rejected) |

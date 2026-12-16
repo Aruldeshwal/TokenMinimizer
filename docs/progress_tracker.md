@@ -70,8 +70,8 @@ Last updated: 2026-12-16.
 - [x] P1: `infra_consolidation`
 - [x] P1: `ai_batch_offload`
 - [x] P1: `ai_provisioned_throughput`
-- [ ] Golden snapshot for the reference run
-- [ ] Sensitivity sweep recorded
+- [x] Golden snapshot for the reference run
+- [x] Sensitivity sweep recorded
 
 ## Milestone 4 — Persistence and API
 
@@ -113,13 +113,13 @@ Last updated: 2026-12-16.
 
 **Exit criteria:** `definition_of_done.md` fully checked.
 
-- [ ] Privacy, performance, timezone, golden tests
-- [ ] `make demo` idempotent and one-command
-- [ ] `seed_decisions.py` idempotent
-- [ ] README quick start verified on a clean environment
+- [x] Privacy, performance, timezone, golden tests
+- [x] `make demo` idempotent and one-command
+- [x] `seed_decisions.py` idempotent
+- [x] README quick start verified on a clean environment
 - [ ] One-page document exported
 - [ ] Recording captured and reviewed against the script
-- [ ] Progress tracker and docs reconciled with the built system
+- [x] Progress tracker and docs reconciled with the built system
 
 ## Risks Being Watched
 

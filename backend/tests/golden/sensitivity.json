@@ -1,0 +1,222 @@
+{
+  "baseline_count": 12,
+  "baseline_total_savings": 18449.59,
+  "sweeps": [
+    {
+      "threshold": "infra_rightsizing.cpu_p95_one_step",
+      "factor": 0.8,
+      "value": 44,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_rightsizing.cpu_p95_one_step",
+      "factor": 1.2,
+      "value": 66,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_rightsizing.cpu_p95_multi_step",
+      "factor": 0.8,
+      "value": 32,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_rightsizing.cpu_p95_multi_step",
+      "factor": 1.2,
+      "value": 48,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_family_migration.max_p95_cpu",
+      "factor": 0.8,
+      "value": 48,
+      "count": 11,
+      "count_delta": -1,
+      "total_savings": 17689.59,
+      "total_delta_pct": 4.12
+    },
+    {
+      "threshold": "infra_family_migration.max_p95_cpu",
+      "factor": 1.2,
+      "value": 72,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_schedule.offwindow_cpu_p95_max",
+      "factor": 0.8,
+      "value": 8,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_schedule.offwindow_cpu_p95_max",
+      "factor": 1.2,
+      "value": 12,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_commitment.target_coverage",
+      "factor": 0.8,
+      "value": 0.64,
+      "count": 11,
+      "count_delta": -1,
+      "total_savings": 17209.88,
+      "total_delta_pct": 6.72
+    },
+    {
+      "threshold": "infra_commitment.target_coverage",
+      "factor": 1.2,
+      "value": 0.96,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 19617.39,
+      "total_delta_pct": 6.33
+    },
+    {
+      "threshold": "infra_consolidation.max_p95_cpu",
+      "factor": 0.8,
+      "value": 28,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "infra_consolidation.max_p95_cpu",
+      "factor": 1.2,
+      "value": 42,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_model_routing.max_output_tokens",
+      "factor": 0.8,
+      "value": 120,
+      "count": 11,
+      "count_delta": -1,
+      "total_savings": 17775.66,
+      "total_delta_pct": 3.65
+    },
+    {
+      "threshold": "ai_model_routing.max_output_tokens",
+      "factor": 1.2,
+      "value": 180,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_prompt_caching.min_prefix_tokens",
+      "factor": 0.8,
+      "value": 819,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_prompt_caching.min_prefix_tokens",
+      "factor": 1.2,
+      "value": 1229,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_context_trimming.trim_target_tokens",
+      "factor": 0.8,
+      "value": 1600,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18458.58,
+      "total_delta_pct": 0.05
+    },
+    {
+      "threshold": "ai_context_trimming.trim_target_tokens",
+      "factor": 1.2,
+      "value": 2400,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18440.61,
+      "total_delta_pct": 0.05
+    },
+    {
+      "threshold": "ai_retry_loop_waste.min_savings_usd",
+      "factor": 0.8,
+      "value": 40,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_retry_loop_waste.min_savings_usd",
+      "factor": 1.2,
+      "value": 60,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_batch_offload.min_async_share",
+      "factor": 0.8,
+      "value": 0.12,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_batch_offload.min_async_share",
+      "factor": 1.2,
+      "value": 0.18,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_provisioned_throughput.max_hourly_cv",
+      "factor": 0.8,
+      "value": 0.24,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    },
+    {
+      "threshold": "ai_provisioned_throughput.max_hourly_cv",
+      "factor": 1.2,
+      "value": 0.36,
+      "count": 12,
+      "count_delta": 0,
+      "total_savings": 18449.59,
+      "total_delta_pct": 0.0
+    }
+  ]
+}

@@ -142,6 +142,7 @@ def detect(con: duckdb.DuckDBPyConnection, ctx: DetectionContext) -> list[Recomm
             "projected_monthly_cost": proj_monthly_r,
             "combined_p95_cpu_pct": comb_cpu_pct,
             "combined_p95_mem_pct": comb_mem_pct,
+            "max_p95_cpu_pct": int(max_cpu),
             "env": env,
         }
 
