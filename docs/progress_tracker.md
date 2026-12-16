@@ -77,20 +77,20 @@ Last updated: 2026-12-16.
 
 **Exit criteria:** `pytest tests/test_api_contract.py tests/test_decisions.py tests/test_reingest.py` green; `/docs` loads.
 
-- [ ] SQLAlchemy models (`recommendations`, `decision_audit`, `ingestion_runs`)
-- [ ] `init_db()` on startup
-- [ ] `GET /healthz`
-- [ ] `POST /ingest/run` with run lock and run record
-- [ ] `GET /summary` with KPI and reconciliation blocks
-- [ ] `GET /recommendations` with filters and sorting
-- [ ] `GET /recommendations/{id}` with audit
-- [ ] `POST /recommendations/{id}/decision` with transitions and idempotency
-- [ ] `GET /recommendations/{id}/audit`
-- [ ] `GET /reconciliation`
-- [ ] `GET /reference/models`, `GET /reference/rules`
-- [ ] Upsert preserves status and IDs
-- [ ] Resolved/reopened lifecycle
-- [ ] Error shapes and status codes
+- [x] SQLAlchemy models (`recommendations`, `decision_audit`, `ingestion_runs`)
+- [x] `init_db()` on startup
+- [x] `GET /healthz`
+- [x] `POST /ingest/run` with run lock and run record
+- [x] `GET /summary` with KPI and reconciliation blocks
+- [x] `GET /recommendations` with filters and sorting
+- [x] `GET /recommendations/{id}` with audit
+- [x] `POST /recommendations/{id}/decision` with transitions and idempotency
+- [x] `GET /recommendations/{id}/audit`
+- [x] `GET /reconciliation`
+- [x] `GET /reference/models`, `GET /reference/rules`
+- [x] Upsert preserves status and IDs
+- [x] Resolved/reopened lifecycle
+- [x] Error shapes and status codes
 
 ## Milestone 5 — Dashboard
 
