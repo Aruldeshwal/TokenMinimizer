@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.local
+
+# Generated
+data/
+state/
+*.db
+*.db-journal
+*.parquet
+
+# OS
+.DS_Store
+Thumbs.db
