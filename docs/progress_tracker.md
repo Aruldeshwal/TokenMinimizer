@@ -96,18 +96,18 @@ Last updated: 2026-12-16.
 
 **Exit criteria:** `npm run build` green; five demo-critical details verified manually.
 
-- [ ] KPI strip driven by `/summary`
-- [ ] Spend vs projected chart
-- [ ] Savings by rule chart
-- [ ] Filter bar with URL state
-- [ ] Ranked table with badges and confidence bars
-- [ ] Trade-off drawer with before/after, rationale, evidence, confidence breakdown
-- [ ] Decision footer with note, accept, reject, error handling
-- [ ] Audit history in drawer
-- [ ] Reconciliation chip and modal
-- [ ] Loading, empty, error states, toasts
-- [ ] Accessibility: focus trap, keyboard shortcuts, contrast
-- [ ] `data-testid` coverage per spec
+- [x] KPI strip driven by `/summary`
+- [x] Spend vs projected chart
+- [x] Savings by rule chart
+- [x] Filter bar with URL state
+- [x] Ranked table with badges and confidence bars
+- [x] Trade-off drawer with before/after, rationale, evidence, confidence breakdown
+- [x] Decision footer with note, accept, reject, error handling
+- [x] Audit history in drawer
+- [x] Reconciliation chip and modal
+- [x] Loading, empty, error states, toasts
+- [x] Accessibility: focus trap, keyboard shortcuts, contrast
+- [x] `data-testid` coverage per spec
 
 ## Milestone 6 — Hardening and Deliverables
 
