@@ -28,15 +28,15 @@ Last updated: 2026-12-16.
 
 **Exit criteria:** `pytest backend/tests/test_generator.py` green; two runs byte-identical; totals within ±1%.
 
-- [ ] `generate_mock_data.py` with `seed=42` and fixed window
-- [ ] CUR export with the documented 25 columns and line item mix
-- [ ] Hourly telemetry for every resource, including the spiky and idle fixtures
-- [ ] Gateway logs with prefix hashes, retries, loops, async share, cache gaps
-- [ ] Price books: model, instance, routing matrix, commitment terms
-- [ ] Planted inefficiencies present in raw rows (verified by assertion, not by aggregate)
-- [ ] Reference totals: infra $41,000 / AI $23,200 / total $64,200
-- [ ] Reconciliation plants: 4.96% drift, $1,220 shadow spend
-- [ ] Atomic writes and byte-identical regeneration
+- [x] `generate_mock_data.py` with `seed=42` and fixed window
+- [x] CUR export with the documented 26 columns (`data_schemas.md` §2.1) and line item mix
+- [x] Hourly telemetry for every resource, including the spiky and idle fixtures
+- [x] Gateway logs with prefix hashes, retries, loops, async share, cache gaps
+- [x] Price books: model, instance, routing matrix, commitment terms
+- [x] Planted inefficiencies present in raw rows (verified by assertion, not by aggregate)
+- [x] Reference totals: infra $41,000 / AI $23,200 / total $64,200
+- [x] Reconciliation plants: 4.96% drift, $1,220 shadow spend
+- [x] Atomic writes and byte-identical regeneration
 
 ## Milestone 2 — Ingestion, Attribution, Reconciliation
 

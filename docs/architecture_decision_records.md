@@ -172,3 +172,20 @@ Each record states the context, the decision, its consequences, and the alternat
 - Results are illustrative of capability, not evidence of real-world accuracy; stated as a limitation.
 
 **Rejected.** A public dataset (no AI gateway logs, no planted truth, licensing questions); hand-written fixtures only (no realistic volume for percentile logic).
+
+---
+
+## ADR-010 — Scale Per-Request Token Counts in the 52K-Row Synthetic Gateway Dataset
+
+**Status:** Accepted
+
+**Context.** `data_schemas.md` §1.1 and `validation_plan.md` §2.2 fix `gateway_requests.parquet` at ~52,000 rows over 30 days to keep DuckDB ingestion under 10 seconds and memory bounded, while the truth table requires $20,830.00 gateway spend ($11,200.00 on `rag-support-bot` Sonnet) and exact rule-formula savings ($4,820.50 prompt caching, $2,464.30 retry/loop waste, $790.00 context trimming, $2,410.00 + $610.00 model routing, $1,270.00 batch offload). With only ~1,733 rows/day total, 2,410-token prefixes at $0.003/1K cannot generate $4,820.50 in caching savings without changing the detector formulas.
+
+**Decision.** Keep `gateway_requests.parquet` at exactly 52,000 rows and keep every detector formula unchanged; adjust the generator's per-request token sizes and request-mix counts (`96,199` prefix tokens across `24,948` `rag-support-bot` requests in `5,000` 5-min TTL windows, ~`37,184` context tokens, `4,326` retry + `1,442` loop waste rows, and `2,540` USD async `doc-summarizer` Sonnet spend) so all row-count, spend, and savings targets align simultaneously (`CLI_BUILD_PROMPT.md` §12).
+
+**Consequences.**
+
+- Both `~52,000` row-count assertions and `$20,830.00` / `$18,450.00` dollar targets hold without touching detector math.
+- `validation_plan.md` §2.1 records the exact generated token sizes and request counts; `api_contract.md` §4's illustrative JSON snippet remains an example shape.
+
+**Rejected.** Emitting ~831,000 gateway rows (breaks `data_schemas.md` §1.1's `~52,000 ± 5%` row-count target and slows local tests); loosening detector formulas to fit smaller token counts (violates `CLI_BUILD_PROMPT.md` §12).
