@@ -16,4 +16,4 @@ RUN python backend/scripts/generate_mock_data.py && mkdir -p /app/state
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "cd /app/backend && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
+CMD ["python", "backend/main.py"]
