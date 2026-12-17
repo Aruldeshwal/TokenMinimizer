@@ -171,6 +171,20 @@ export interface IngestRunResponse {
   data_quality: DataQualityBlock;
 }
 
+export type UploadDatasetSlot =
+  | "cur"
+  | "telemetry"
+  | "gateway"
+  | "model_pricing"
+  | "instance_pricing"
+  | "routing_matrix"
+  | "commitment_terms";
+
+export interface IngestUploadResponse extends IngestRunResponse {
+  dataset_id: string;
+  uploaded_slots: string[];
+}
+
 export interface FilterState {
   category: "all" | RecommendationCategory;
   status: "all" | RecommendationStatus;

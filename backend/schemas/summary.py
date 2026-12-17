@@ -22,6 +22,7 @@ class IngestRunRequest(BaseModel):
     window_days: int | None = Field(default=None, ge=14, le=365)
     rules: list[str] | None = None
     dry_run: bool = False
+    dataset_id: str | None = None
 
 
 class WindowSummary(BaseModel):
@@ -77,6 +78,13 @@ class IngestRunResponse(BaseModel):
     total_potential_monthly_savings: float
     reconciliation: ReconciliationSummaryBlock
     data_quality: DataQualityBlock
+
+
+class IngestUploadResponse(IngestRunResponse):
+    """Response payload for POST /ingest/upload."""
+
+    dataset_id: str
+    uploaded_slots: list[str]
 
 
 class ServiceSpendItem(BaseModel):

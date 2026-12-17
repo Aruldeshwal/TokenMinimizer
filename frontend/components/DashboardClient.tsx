@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Play, RefreshCw, Sun, Moon } from "lucide-react";
+import { AlertTriangle, Moon, Play, RefreshCw, Sun, Upload } from "lucide-react";
+import { DatasetUploadModal } from "@/components/DatasetUploadModal";
 import { FilterBar } from "@/components/FilterBar";
 import { KpiStrip } from "@/components/KpiStrip";
 import { RecommendationTable } from "@/components/RecommendationTable";
@@ -25,6 +26,7 @@ import {
 import type {
   DecisionResponse,
   FilterState,
+  IngestUploadResponse,
   RecommendationItem,
   SummaryResponse,
 } from "@/types/finops";
@@ -51,6 +53,9 @@ export function DashboardClient({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [lightTheme, setLightTheme] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [activeDatasetId, setActiveDatasetId] = useState<string | null>(null);
+  const [activeUploadedSlots, setActiveUploadedSlots] = useState<string[]>([]);
 
   const showToast = useCallback((kind: "success" | "error", text: string) => {
     setToast({ id: Date.now(), kind, text });
@@ -131,7 +136,7 @@ export function DashboardClient({
     setRunningIngest(true);
     setApiError(null);
     try {
-      const runRes = await postIngestRun();
+      const runRes = await postIngestRun({ datasetId: activeDatasetId });
       await refreshAll(filters);
       showToast(
         "success",
@@ -142,6 +147,40 @@ export function DashboardClient({
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Ingestion failed.";
       showToast("error", msg);
+    } finally {
+      setRunningIngest(false);
+    }
+  };
+
+  const handleUploadSuccess = async (res: IngestUploadResponse) => {
+    setActiveDatasetId(res.dataset_id);
+    setActiveUploadedSlots((prev) => Array.from(new Set([...prev, ...res.uploaded_slots])));
+    setUploadOpen(false);
+    setApiError(null);
+    await refreshAll(filters);
+    showToast(
+      "success",
+      `Analyzed custom data (${res.uploaded_slots.join(", ")}) · ${
+        res.recommendations_generated
+      } recommendations · ${formatCurrency(res.total_potential_monthly_savings)} identified`
+    );
+  };
+
+  const handleResetToDemo = async () => {
+    setRunningIngest(true);
+    setApiError(null);
+    try {
+      const runRes = await postIngestRun();
+      setActiveDatasetId(null);
+      setActiveUploadedSlots([]);
+      setUploadOpen(false);
+      await refreshAll(filters);
+      showToast(
+        "success",
+        `Restored demo dataset · ${runRes.recommendations_generated} recommendations · ${formatCurrency(
+          runRes.total_potential_monthly_savings
+        )} identified`
+      );
     } finally {
       setRunningIngest(false);
     }
@@ -213,6 +252,32 @@ export function DashboardClient({
             </span>
           )}
           {summary && <ReconciliationChip summary={summary.reconciliation} />}
+          {activeDatasetId && (
+            <span
+              data-testid="active-custom-dataset-badge"
+              className="inline-flex items-center gap-1.5 rounded-badge border border-ai-accent/40 bg-ai-accent/10 px-2.5 py-1 text-[11px] font-medium text-ai-accent"
+            >
+              <span>Custom data ({activeUploadedSlots.join(", ")})</span>
+              <button
+                type="button"
+                disabled={runningIngest}
+                onClick={() => void handleResetToDemo()}
+                className="underline hover:opacity-80 disabled:opacity-50"
+              >
+                Reset
+              </button>
+            </span>
+          )}
+          <button
+            type="button"
+            data-testid="upload-data-button"
+            disabled={runningIngest}
+            onClick={() => setUploadOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-badge border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            <span>Upload data</span>
+          </button>
           <button
             type="button"
             data-testid="run-analysis"
@@ -276,15 +341,26 @@ export function DashboardClient({
             Run the ingestion pipeline to join AWS CUR 2.0 billing records, hourly utilization
             telemetry, and AI gateway logs into ranked, evidence-backed cost optimizations.
           </p>
-          <button
-            type="button"
-            disabled={runningIngest}
-            onClick={() => void handleRunAnalysis()}
-            className="mt-5 inline-flex items-center gap-2 rounded-badge bg-ai-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
-          >
-            <Play className="h-4 w-4" />
-            <span>Run analysis</span>
-          </button>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              disabled={runningIngest}
+              onClick={() => void handleRunAnalysis()}
+              className="inline-flex items-center gap-2 rounded-badge bg-ai-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60"
+            >
+              <Play className="h-4 w-4" />
+              <span>Run analysis</span>
+            </button>
+            <button
+              type="button"
+              disabled={runningIngest}
+              onClick={() => setUploadOpen(true)}
+              className="inline-flex items-center gap-2 rounded-badge border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-text-primary hover:bg-white/5 disabled:opacity-60"
+            >
+              <Upload className="h-4 w-4" />
+              <span>Upload custom files</span>
+            </button>
+          </div>
         </section>
       ) : (
         <>
@@ -341,6 +417,16 @@ export function DashboardClient({
         onClose={() => setSelectedId(null)}
         onDecisionSuccess={handleDecisionSuccess}
         onErrorToast={(msg) => showToast("error", msg)}
+      />
+
+      <DatasetUploadModal
+        open={uploadOpen}
+        activeDatasetId={activeDatasetId}
+        activeUploadedSlots={activeUploadedSlots}
+        busy={runningIngest}
+        onClose={() => setUploadOpen(false)}
+        onUploadSuccess={handleUploadSuccess}
+        onResetToDemo={handleResetToDemo}
       />
 
       <Toast toast={toast} onDismiss={() => setToast(null)} />

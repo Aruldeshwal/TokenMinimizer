@@ -58,6 +58,10 @@ def test_healthz_docs_and_ingest_run_contract(api_client: TestClient) -> None:
     assert hz.json()["database"] == "ok"
     assert hz.json()["data_dir_present"] is True
 
+    h_alias = api_client.get("/health")
+    assert h_alias.status_code == 200
+    assert h_alias.json() == hz.json()
+
     assert api_client.get("/docs").status_code == 200
 
     # Dry run does not persist recommendations

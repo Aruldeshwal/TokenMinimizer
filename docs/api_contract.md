@@ -19,7 +19,7 @@ The OpenAPI schema at `/docs` is generated from the Pydantic models and must mat
 
 ## 1. Health
 
-### `GET /healthz`
+### `GET /healthz` (alias: `GET /health`)
 
 ```json
 { "status": "ok", "version": "0.1.0", "database": "ok", "data_dir_present": true }
@@ -34,7 +34,7 @@ Returns `503` with `{"status":"degraded","database":"unavailable"}` if the DB ca
 Re-reads Parquet sources in DuckDB, rebuilds the warehouse objects, runs all enabled detectors, and upserts recommendations. Optional body:
 
 ```json
-{ "window_days": 30, "rules": ["infra_rightsizing", "ai_prompt_caching"], "dry_run": false }
+{ "window_days": 30, "rules": ["infra_rightsizing", "ai_prompt_caching"], "dry_run": false, "dataset_id": null }
 ```
 
 All fields optional. `rules` defaults to every enabled rule. `dry_run: true` computes recommendations without persisting.
@@ -76,7 +76,11 @@ All fields optional. `rules` defaults to every enabled rule. `dry_run: true` com
 }
 ```
 
-**Errors:** `409` if a run is already in progress (`{"detail":"An ingestion run is already in progress.","code":"run_in_progress"}`); `422` for an invalid window or unknown rule ID; `500` on engine failure, with the run recorded as `failed` in `ingestion_runs`.
+**Errors:** `409` if a run is already in progress (`{"detail":"An ingestion run is already in progress.","code":"run_in_progress"}`); `422` for an invalid window, unknown rule ID, or unknown `dataset_id`; `500` on engine failure, with the run recorded as `failed` in `ingestion_runs`.
+
+### `POST /ingest/upload`
+
+Accepts multipart form-data uploads (`cur_file`, `telemetry_file`, `gateway_file` in `.parquet` or `.csv`, plus optional reference CSVs `model_pricing_file`, `instance_pricing_file`, `routing_matrix_file`, `commitment_terms_file` and optional form fields `dataset_id`, `window_days`, `dry_run`). Validates schema columns and enforces the no-raw-prompt/completion-text privacy rule before normalizing CSV inputs to Parquet in DuckDB, filling unreplaced slots from the previous dataset or `DATA_DIR`, and executing the standard `run_ingestion` pipeline. Returns the `IngestRunResponse` payload extended with `"dataset_id"` and `"uploaded_slots"`.
 
 ## 3. Executive KPI Summary
 

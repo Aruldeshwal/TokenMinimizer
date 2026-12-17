@@ -34,6 +34,11 @@ from backend.engine.scoring import (
     round_half_up,
     sort_recommendations,
 )
+from backend.engine.upload import (
+    UploadValidationError,
+    stage_uploaded_dataset,
+    validate_dataset_id,
+)
 from backend.schemas.decision import DecisionRequest, DecisionResponse
 from backend.schemas.recommendation import (
     AuditSummaryItem,
@@ -49,6 +54,7 @@ from backend.schemas.recommendation import (
 from backend.schemas.summary import (
     DataQualityBlock,
     IngestRunResponse,
+    IngestUploadResponse,
     RecommendationCountsBlock,
     ReconciliationByModelItem,
     ReconciliationDetailResponse,
@@ -91,6 +97,64 @@ def resolve_data_dir(override: Path | None = None) -> Path:
     if settings.DATA_DIR.as_posix() == "data":
         return REPO_ROOT / "data"
     return settings.DATA_DIR.resolve()
+
+
+def resolve_upload_root(override: Path | None = None) -> Path:
+    """Return root directory where user-uploaded datasets are staged."""
+    if override is not None:
+        return override.resolve()
+    return (REPO_ROOT / "state" / "uploads").resolve()
+
+
+def resolve_uploaded_dataset_dir(dataset_id: str, upload_root: Path | None = None) -> Path:
+    """Validate and resolve a previously uploaded dataset directory."""
+    try:
+        cleaned = validate_dataset_id(dataset_id)
+    except UploadValidationError as exc:
+        raise ValidationServiceError(str(exc)) from exc
+    target = resolve_upload_root(upload_root) / cleaned
+    if not target.is_dir():
+        raise ValidationServiceError(f"Uploaded dataset '{cleaned}' was not found.")
+    return target
+
+
+def run_upload_ingestion(
+    session: Session,
+    uploads: dict[str, tuple[str, bytes]],
+    dataset_id: str | None = None,
+    rules_path: Path | None = None,
+    window_days: int | None = None,
+    rule_filter: list[str] | None = None,
+    dry_run: bool = False,
+    upload_root: Path | None = None,
+    base_data_dir: Path | None = None,
+) -> IngestUploadResponse:
+    """Stage uploaded files, validate schemas/privacy, and run ingestion pipeline."""
+    if window_days is not None and not (14 <= window_days <= 365):
+        raise ValidationServiceError("window_days must be between 14 and 365.")
+    try:
+        resolved_id, dataset_dir = stage_uploaded_dataset(
+            uploads=uploads,
+            upload_root=resolve_upload_root(upload_root),
+            fallback_data_dir=resolve_data_dir(base_data_dir),
+            dataset_id=dataset_id,
+        )
+    except UploadValidationError as exc:
+        raise ValidationServiceError(str(exc)) from exc
+
+    run_res = run_ingestion(
+        session=session,
+        data_dir=dataset_dir,
+        rules_path=rules_path,
+        window_days=window_days,
+        rule_filter=rule_filter,
+        dry_run=dry_run,
+    )
+    return IngestUploadResponse(
+        **run_res.model_dump(),
+        dataset_id=resolved_id,
+        uploaded_slots=sorted(uploads.keys()),
+    )
 
 
 def resolve_rules_path(override: Path | None = None) -> Path:

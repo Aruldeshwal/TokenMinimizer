@@ -62,6 +62,7 @@ def create_app() -> FastAPI:
         )
 
     @application.get("/healthz", response_model=HealthResponse)
+    @application.get("/health", response_model=HealthResponse, include_in_schema=False)
     def healthz() -> HealthResponse | JSONResponse:
         """Report API health, database readiness, and dataset directory presence."""
         if not check_db_health():

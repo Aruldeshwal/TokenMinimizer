@@ -206,3 +206,20 @@ Each record states the context, the decision, its consequences, and the alternat
 - Every threshold remains externalized in `rules.yaml` and documented in `recommendation_rules.md`.
 
 **Rejected.** Altering the `$11,200.00` or `$480.00` truth-table figures (breaks `CLI_BUILD_PROMPT.md` §12 and `api_contract.md` KPIs); disabling P1 `ai_provisioned_throughput` (reduces recommendation count from 12 to 11).
+
+---
+
+## ADR-012 — Isolated Custom Dataset Upload Staging (`POST /ingest/upload`)
+
+**Status:** Accepted
+
+**Context.** Users evaluating the dashboard in the browser requested a drag-and-drop workflow to analyze custom CUR, telemetry, AI gateway, and reference pricing files directly from the UI without overwriting the deterministic `seed=42` dataset under `data/` that existing tests and `make demo` rely on.
+
+**Decision.** Add `backend/engine/upload.py` and `POST /api/v1/ingest/upload` (plus optional `dataset_id` on `POST /api/v1/ingest/run`), staging uploaded `.parquet`/`.csv` files inside `state/uploads/<dataset_id>/`, enforcing schema and forbidden prompt/completion column checks before DuckDB normalization, filling omitted slots from baseline `DATA_DIR`, and executing the same `service.run_ingestion` pipeline. Add `DatasetUploadModal` in the Next.js dashboard with a **Reset to demo dataset** action.
+
+**Consequences.**
+
+- Custom files can be dropped directly in the UI and analyzed with the exact same DuckDB marts, detectors, scoring, and SQLite audit governance.
+- `data/` and default `POST /api/v1/ingest/run` calls remain untouched and deterministic for CI and demo runs.
+
+**Rejected.** Overwriting `data/` in place on upload (corrupts seed=42 reference data and breaks golden/generator tests).
